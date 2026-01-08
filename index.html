@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sana Küçük Bir Şey 🌸</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-rose-100 via-pink-100 to-purple-200 min-h-screen flex items-center justify-center p-4">
+
+  <div id="card" class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 text-center space-y-6 relative">
+
+    <h1 class="text-2xl font-bold text-gray-800">
+      Sana Küçük Bir Not 🌷
+    </h1>
+
+    <p class="text-gray-700 leading-relaxed">
+      Bazı insanlar vardır,  
+      bulunduğu yeri fark ettirmeden güzelleştirir.  
+      Sen de onlardan birisin.
+    </p>
+
+    <p class="text-gray-600 italic">
+      Bunu söylemek için özel bir gün olmasına gerek yoktu.
+    </p>
+
+    <!-- Butonlar -->
+    <div class="flex justify-center gap-4 pt-6">
+      <button
+        id="smileBtn"
+        class="px-6 py-3 bg-rose-400 text-white rounded-xl font-semibold hover:bg-rose-500 transition"
+      >
+        🌸 Gülümsedim
+      </button>
+
+      <button
+        id="shyBtn"
+        class="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold transition"
+      >
+        🙈 Utandım
+      </button>
+    </div>
+
+    <p id="result" class="text-lg font-medium text-pink-600 hidden pt-4"></p>
+  </div>
+
+  <script>
+    const shyBtn = document.getElementById("shyBtn");
+    const smileBtn = document.getElementById("smileBtn");
+    const result = document.getElementById("result");
+
+    let escaped = false;
+
+    smileBtn.addEventListener("click", () => {
+      result.textContent = "Bu gülümseme gerçekten çok kıymetli 🌷";
+      result.classList.remove("hidden");
+    });
+
+    function moveShyButton() {
+      const btnRect = shyBtn.getBoundingClientRect();
+
+      // İlk kaçışta body'ye al
+      if (!escaped) {
+        shyBtn.style.position = "fixed";
+        shyBtn.style.zIndex = "50";
+        escaped = true;
+      }
+
+      const padding = 10;
+      const maxX = window.innerWidth - btnRect.width - padding;
+      const maxY = window.innerHeight - btnRect.height - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      shyBtn.style.left = `${x}px`;
+      shyBtn.style.top = `${y}px`;
+    }
+
+    // Masaüstü
+    shyBtn.addEventListener("mouseover", moveShyButton);
+    shyBtn.addEventListener("mousedown", moveShyButton);
+
+    // Mobil
+    shyBtn.addEventListener("touchstart", moveShyButton);
+
+    // Tıklamayı tamamen iptal et
+    shyBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  </script>
+
+</body>
+</html>
